@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}
+    About
+{% endblock %}
+{% block content %}
+    <div id="about" class="w-full px-[6%] py-10 mx-auto h-screen">
+        <h4 class="text-center mb-2 mt-6 text-3xl">Introduction</h4>
+        <h2 class="text-center text-5xl">About me</h2>
+        <div class="flex flex-col mx-auto w-full items-center justify-center lg:flex-row lg:items-center gap-20 my-10">
+            <div class="max-w-max relative">
+                <img class="w-72 sm:w-96 rounded-3xl border-green-700 border-4 max-w-none"
+                     src="{% static 'img/setiawan2.jpg' %}"
+                     alt="Photo Setiawan">
+            </div>
+            <div class="flex flex-col items-center">
+                <p class="mb-10 max-w-2xl text-xl leading-relaxed">Backend-focused Python/Django Developer specializing
+                    in building and
+                    maintaining the server-side logic and databases that power dynamic web applications. Deep
+                    understanding of the Django framework's architecture and its ORM. Experienced in designing and
+                    implementing efficient APIs, ensuring data integrity, and optimizing application performance.
+                    Proficient in working with various database systems and integrating with external services.
+                </p>
+                <ul class="flex justify-start gap-4">
+                    <li class="w-60 border-2 border-gray-600 rounded-3xl p-8 hover:scale-110 hover:bg-slate-200 hover:dark:bg-slate-800 duration-500">
+                        <img class="w-12" src="{% static 'img/icons8-code-96.png' %}" alt="Code icon">
+                        <h3 class="my-4 font-semibold text-gray-700 text-xl dark:text-white">Expertise</h3>
+                        <p class="italic">
+                            Python, Django, HTML, Tailwind CSS, Vue.js, HTMX, PostgresSQL, REST API
+                        </p>
+                    </li>
+                    <li class="w-60 border-2 border-gray-600 rounded-3xl p-8 hover:scale-110 hover:bg-slate-200 hover:dark:bg-slate-800 duration-500">
+                        <img class="w-12" src="{% static 'img/icons8-education-80.png' %}" alt="Code icon">
+                        <h3 class="my-4 font-semibold text-gray-700 text-xl dark:text-white">Education</h3>
+                        <p class="italic">
+                            Bachelor in Computer Science, University of Bina Nusantara, Jakarta
+                        </p>
+                    </li>
+                    <li class="w-60 border-2 border-gray-600 rounded-3xl p-8 hover:scale-110 hover:bg-slate-200 hover:dark:bg-slate-800 duration-500">
+                        <img class="w-12" src="{% static 'img/icons8-project-94.png' %}" alt="Code icon">
+                        <h3 class="my-4 font-semibold text-gray-700 text-xl dark:text-white">Experience</h3>
+                        <p class="italic">
+                            Have been worked for various industries such as: Software House, Pharmacy, Textile and Coal
+                            Mining
+                        </p>
+                    </li>
+                </ul>
+                <div class="mt-4">
+                    <ul class="flex items-center gap-4">
+                        <li><img class="border-4 border-gray-300 rounded-xl p-2 w-20"
+                                 src="{% static 'img/html-5-svgrepo-com.svg' %}" alt="HTML icon"></li>
+                        <li><img class="border-4 border-gray-300 rounded-xl p-2 w-20"
+                                 src="{% static 'img/css-3-svgrepo-com.svg' %}"
+                                 alt="CSS icon"></li>
+                        <li><img class="border-4 border-gray-300 rounded-xl p-2 w-20"
+                                 src="{% static 'img/python-svgrepo-com.svg' %}" alt="Python icon"></li>
+                        <li><img class="border-4 border-gray-300 rounded-xl p-2 w-20"
+                                 src="{% static 'img/djangoproject-svgrepo-com.svg' %}" alt="Django icon"></li>
+                        <li><img class="border-4 border-gray-300 rounded-xl p-2 w-20"
+                                 src="{% static 'img/icons8-tailwind-css-96.png' %}" alt="Tailwind icon">
+                        <li><img class="border-4 border-gray-300 rounded-xl p-2 w-20"
+                                 src="{% static 'img/postgresql-logo-svgrepo-com.svg' %}" alt="PostgreSQL">
+                        </li>
+                        <li><img class="border-4 border-gray-300 rounded-xl p-2 w-20"
+                                 src="{% static 'img/vue_js.png' %}" alt="Alpine JS">
+                        </li>
+                        <li>
+                            <img class="border-4 border-gray-300 rounded-xl p-2 w-20"
+                                 src="{% static 'img/htmx_dark.png' %}"
+                                 alt="HTMX icon">
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock content %}

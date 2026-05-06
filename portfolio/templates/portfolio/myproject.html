@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load widget_tweaks %}
+{% block title %}
+    My Portfolio
+{% endblock %}
+{% block content %}
+    <section class="py-8 bg-white md:py-16 dark:bg-gray-900 antialiased">
+        <div class="max-w-screen-xl px-4 mx-auto 2xl:px-0">
+            <div class="lg:grid lg:grid-cols-2 lg:gap-8 xl:gap-16">
+                <div class="shrink-0 max-w-md lg:max-w-2xl mx-auto">
+                    <img class="w-full mb-12 rounded-xl shadow-lg"
+                         src="{{ project.project_image.url }}" alt="Project Image"/>
+                    <div class="flex justify-between items-center gap-2">
+                        <div>
+                            <a class="px-6 py-4 rounded-lg bg-teal-800 text-white text-base font-semibold"
+                               href="{% url 'mywork' %}">Back to
+                                Portfolio</a>
+                        </div>
+                        <div>
+                            <a class="px-6 py-4 rounded-lg bg-black dark:bg-slate-700 text-white text-base font-semibold" target="_blank"
+                               href="{{ project.project_github_url }}">GitHub</a>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="mt-6 sm:mt-8 lg:mt-0">
+                    <h1
+                            class="text-3xl font-semibold text-gray-900 sm:text-2xl dark:text-white mb-5">
+                        {{ project.project_title }}
+                    </h1>
+                    <h2 class="text-2xl font-semibold text-gray-900 sm:text-2xl dark:text-white">
+                        "{{ project.project_name }}"</h2>
+
+                    <hr class="my-6 md:my-8 border-gray-200 dark:border-gray-800"/>
+                    {% for feature in features %}
+                        <ul>
+                            <li>
+                                <p class="leading-relaxed text-gray-800 dark:text-gray-200 font-semibold text-lg">
+                                    {{ feature.feature_name }}
+                                </p>
+                                <p class="leading-relaxed mb-6 text-gray-900 dark:text-gray-400">
+                                    {{ feature.feature_description|safe }}
+                                </p>
+                            </li>
+                        </ul>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock content %}

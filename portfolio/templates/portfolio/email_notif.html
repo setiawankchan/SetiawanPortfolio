@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Email Notification from Portfolio website</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: sans-serif;
+        }
+
+        .judul {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+<main>
+    <header>
+        <div>
+            <h4 class="judul">Notification from Portfolio website</h4>
+        </div>
+        <br><br>
+    </header>
+
+    <h5>From : {{ name }}</h5>
+    <h5>Email : {{ email }}</h5>
+    <br><br>
+    <message>
+        <p>{{ message }}</p>
+    </message>
+</main>
+
+</body>
+</html>

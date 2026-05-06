@@ -1,0 +1,92 @@
+{% load static %}
+<nav class="relative bg-gray-100 dark:bg-gray-500   text-black dark:text-white p-5 shadow flex items-center justify-between">
+    <!--        Logo-->
+    <div class="text-black dark:text-white">
+        <img src="{% static 'img/logo_setiawan.png' %}" alt="Logo" class="w-80 cursor-pointer">
+    </div>
+    <!-- Centered Theme Toggle -->
+    <div class="absolute left-1/2 -translate-x-1/2">
+        <button type="button" aria-label="Toggle dark mode" onclick="toggleTheme()"
+                class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/70 dark:bg-black/40 shadow hover:scale-105 transition">
+            <!-- Moon (show in light mode) -->
+            <svg class="w-5 h-5 text-gray-800 dark:hidden cursor-pointer" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                 fill="currentColor" aria-hidden="true">
+                <path d="M21.752 15.002A9 9 0 1 1 9 2.248a.75.75 0 0 1 .912.912A7.5 7.5 0 0 0 20.84 14.09a.75.75 0 0 1 .912.912z"/>
+            </svg>
+            <!-- Sun (show in dark mode) -->
+            <svg class="hidden dark:inline w-5 h-5 text-yellow-400 cursor-pointer" xmlns="http://www.w3.org/2000/svg"
+                 viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12zm0 4a1 1 0 0 1-1-1v-1.25a1 1 0 1 1 2 0V21a1 1 0 0 1-1 1zm0-20a1 1 0 0 1 1 1v1.25a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1zM3 11a1 1 0 0 1 1-1h1.25a1 1 0 1 1 0 2H4a1 1 0 0 1-1-1zm16.75-1H21a1 1 0 1 1 0 2h-1.25a1 1 0 1 1 0-2zM5.05 18.95a1 1 0 0 1 0-1.41l.88-.88a1 1 0 1 1 1.41 1.41l-.88.88a1 1 0 0 1-1.41 0zM16.66 7.34a1 1 0 0 1 0-1.41l.88-.88a1 1 0 1 1 1.41 1.41l-.88.88a1 1 0 0 1-1.41 0zM18.95 18.95a1 1 0 0 1-1.41 0l-.88-.88a1 1 0 1 1 1.41-1.41l.88.88a1 1 0 0 1 0 1.41zM7.34 7.34a1 1 0 0 1-1.41 0l-.88-.88A1 1 0 1 1 6.46 4.2l.88.88a1 1 0 0 1 0 1.41z"/>
+            </svg>
+        </button>
+    </div>
+
+    <!--        Main Menu-->
+    <ul id="mainmenu"
+        class="absolute top-[130px] left-0 p-4 bg-gray-100 dark:bg-gray-500 w-full shadow lg:shadow-none lg:w-auto rounded-b-xl lg:rounded-full lg:border-2 lg:border-gray-200 lg:static flex flex-col lg:flex-row lg:px-6 space-y-5 lg:space-x-8 lg:space-y-0 opacity-0 lg:opacity-100">
+        <li class="group"><a class="group-hover:border-b-2 group-hover:font-bold border-gray-800 dark:border-white"
+                             href="{% url 'home' %}">Home</a>
+        </li>
+        <li class="group"><a class="group-hover:border-b-2 group-hover:font-bold border-gray-800 dark:border-white"
+                             href="{% url 'about' %}">About
+            me</a></li>
+        <li class="group"><a class="group-hover:border-b-2 group-hover:font-bold border-gray-800 dark:border-white"
+                             href="{% url 'services' %}">Services</a></li>
+        <li class="group"><a class="group-hover:border-b-2 group-hover:font-bold border-gray-800 dark:border-white"
+                             href="{% url 'mywork' %}">My
+            Work</a></li>
+        <li class="group"><a class="group-hover:border-b-2 group-hover:font-bold border-gray-800 dark:border-white"
+                             href="{% url 'contact' %}">Contact
+            me</a></li>
+    </ul>
+    <!-- Menu icon -->
+    <div id="menuicon" class="lg:hidden cursor-pointer" onclick="menuToggle()">
+        <svg class="w-6 h-6 text-black " aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
+             height="24" viewBox="0 0 24 24">
+            <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M5 7h14M5 12h14M5 17h14"/>
+        </svg>
+    </div>
+    <!-- Close Icon -->
+    <div id="closeicon" class="lg:hidden hidden cursor-pointer" onclick="menuToggle()">
+        <svg class="w-6 h-6 text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+             width="24" height="24" viewBox="0 0 24 24">
+            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M6 18 17.94 6M18 18 6.06 6"/>
+        </svg>
+    </div>
+</nav>
+<script>
+    // Persisted theme initialization (Tailwind v4 compatible)
+    (function initTheme() {
+        try {
+            const stored = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const shouldDark = stored ? stored === 'dark' : prefersDark;
+            document.documentElement.classList.toggle('dark', shouldDark);
+            // Also set data-theme for broader compatibility
+            document.documentElement.setAttribute('data-theme', shouldDark ? 'dark' : 'light');
+        } catch (_) {
+        }
+    })();
+
+    function toggleTheme() {
+        const root = document.documentElement;
+        const isDark = root.classList.toggle('dark');
+        root.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        try {
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        } catch (_) {
+        }
+    }
+
+    // Mobile menu toggle
+    function menuToggle() {
+        var menuIcon = document.getElementById("menuicon")
+        var mainMenu = document.getElementById("mainmenu")
+        var closeIcon = document.getElementById("closeicon")
+        mainMenu.classList.toggle('opacity-0')
+        mainMenu.classList.toggle('duration-700')
+        closeIcon.classList.toggle('hidden')
+        menuIcon.classList.toggle('hidden')
+    }
+</script>
